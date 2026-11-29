@@ -1,0 +1,14 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: agent-testr-github
+  description: test github integration
+  annotations:
+    github.com/project-slug: ServerlessOpsIO/agent-testr-github
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: ai-agent
+  lifecycle: production
+  owner: group:00gjdgxs1ur6lsu
+  system: system:slack-ai-agent

@@ -1,0 +1,16 @@
+{
+    "name": "TESTr-GitHub",
+    "description": "Testing github integration",
+    "url": "https://github.com/ServerlessOpsIO/agent-testr-github",
+    "public": false,
+    "hook_attributes": {
+        "url": "https://github.com/ServerlessOpsIO/agent-testr-github",
+        "active": false
+    },
+    "default_events": [],
+    "default_permissions": {
+        "contents": "write",
+        "pull_requests": "write",
+        "metadata": "read"
+    }
+}
