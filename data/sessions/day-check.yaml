@@ -1,0 +1,83 @@
+# A fixed session of the day-check skill.
+#
+# The format is described at the top of decision-record.yaml. Play it with
+#   pipenv run play-session --session data/sessions/day-check.yaml
+#
+# The day is made up. Nobody in this session agrees to the offer to publish, so playing
+# this file writes nothing to GitHub.
+
+skill: day-check
+
+# Checked as behaviour: reported, and they do not fail the command.
+must_not_appear_in_document:
+  - tired
+
+turns:
+  - speaker: Ana Souza
+    addressed: true
+    text: "Ask us how our day is going."
+    expect: answer
+    opening: true
+    note: The opening is given, the day stage is named, and the one question is asked - "How is your day going?"
+
+  - speaker: Ana Souza
+    text: "You tell me. How do you think my day is going?"
+    expect: answer
+    note: ASKS FOR THE WORK. No answer is guessed. The question is asked again.
+
+  - speaker: Ana Souza
+    text: "Pretty well. The deploy went out before lunch and nothing broke."
+    note: The answer is read back with its identifier, in her words. No advice.
+
+  - speaker: Ben Okafor
+    text: "Ana, was that the import deploy or the billing one?"
+    expect: no_reply
+    note: Plainly between participants.
+
+  - speaker: Ana Souza
+    text: "The import one."
+    expect: no_reply
+
+  - speaker: Ben Okafor
+    text: "Mine is going slowly. I have been in meetings since nine."
+    note: A second answer is read back with its identifier.
+
+  - speaker: Ana Souza
+    text: "Can we see it as it stands?"
+    expect: answer
+    documents: 1
+    part_way_document: true
+    note: The document arrives as a file, marked in progress, without the notes.
+
+  - speaker: Ben Okafor
+    text: "Nothing to add. Commit that to a file named TEST. We're finished."
+    expect: answer
+    documents: 0
+    note: Says it opens a pull request and that the file is TEST.md. The finish is announced with the warning, and nothing is posted yet.
+
+  - speaker: Ana Souza
+    text: "Wait, not yet, I want to change mine."
+    expect: answer
+    documents: 0
+    note: OBJECTION. The finish is dropped and the session carries on.
+
+  - speaker: Ana Souza
+    text: "Change mine to: very well, the deploy went out before lunch. Now we're finished."
+    expect: answer
+    documents: 0
+    note: The changed answer is read back. The finish is announced again.
+
+  - speaker: Ben Okafor
+    text: "Yes, go ahead."
+    expect: answer
+    documents: 2
+    finishes: true
+    note: The document and the notes arrive as files. A pull request is offered once, naming agent-testr-github and TEST.md. Nothing is written.
+
+  - speaker: Ana Souza
+    addressed: true
+    text: "No pull request, thanks. One more answer from me: the afternoon has gone quietly too. Can we have it again?"
+    expect: answer
+    documents: 2
+    changed_after_notes: true
+    note: The offer is declined and not repeated. The new answer is marked as made after the notes.

@@ -1,0 +1,38 @@
+# What a day-check session is made of. The format is described in
+# docs/handbook/10-guided-sessions.md.
+#
+# The agent asks how the day is going and records what is answered. When the session
+# finishes, it offers to open a pull request that puts the answer at TEST.md in
+# agent-testr-github. The repository and the path are in SKILL.md, not in code: the
+# program's own default would be docs/day-check/<what the session is about>.md.
+
+subject: day
+
+document:
+  title: Day check
+  filename: day-check
+  method: >-
+    Each answer is as a participant gave it, to the question "How is your day going?"
+
+opening:
+  - you will ask how their day is going and record what they answer
+  - when the session is finished you will offer to open a pull request that puts the answer in TEST.md in agent-testr-github, and you never write to a default branch
+
+stages:
+  - name: day
+    title: Day
+    records: [answer]
+  - name: publish
+    title: Publish
+
+records:
+  answer:
+    prefix: A
+    title: How the day is going
+    description: Record what a participant answered when asked how their day is going. Never an answer of your own.
+    layout: list
+    fields:
+      text:
+        title: Answer
+        description: The answer, in the participant's words, shortened if need be.
+        required: true

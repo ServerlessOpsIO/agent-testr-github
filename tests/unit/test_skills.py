@@ -162,3 +162,16 @@ def test_the_decision_record_skill_keeps_the_work_with_the_participants():
         assert phrase in skill.instructions
     assert "DO NOT say which is best" in skill.reference("decision")
     assert skill.stages == ("context", "options", "decision", "record")
+
+
+def test_the_day_check_skill_asks_one_question_and_says_where_the_answer_goes():
+    skill = loader.SKILLS.get("day-check")
+    if skill is None:
+        pytest.skip("the day-check skill has been removed")
+    assert skill.stages == ("day", "publish")
+    assert "How is your day going?" in skill.reference("day")
+    assert "DO NOT answer the question for a participant" in skill.instructions
+    for text in (skill.instructions, skill.reference("publish")):
+        assert "the repository `agent-testr-github`" in " ".join(text.split())
+        assert "the path `TEST.md`" in " ".join(text.split())
+    assert "You never write to a repository's default branch" in skill.instructions
