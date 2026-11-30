@@ -1,0 +1,36 @@
+# What a note session is made of. The format is described in
+# docs/handbook/10-guided-sessions.md.
+#
+# This skill exists to reach GitHub quickly: two stages, one kind of entry. When the
+# session finishes, the agent offers to open a pull request with the note at
+# docs/note/<what the note is about>.md.
+
+subject: note
+
+document:
+  title: Note
+  filename: note
+  method: >-
+    Each point is as a participant dictated it.
+
+opening:
+  - when the note is finished you will offer to open a pull request with it on GitHub, and you never write to a default branch
+
+stages:
+  - name: note
+    title: Note
+    records: [point]
+  - name: publish
+    title: Publish
+
+records:
+  point:
+    prefix: P
+    title: Points
+    description: Record one point a participant dictated for the note. Never one of your own.
+    layout: list
+    fields:
+      text:
+        title: Point
+        description: The point, in the participant's words, shortened if need be.
+        required: true
